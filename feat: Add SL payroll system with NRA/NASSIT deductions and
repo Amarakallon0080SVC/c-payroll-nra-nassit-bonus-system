@@ -1,0 +1,75 @@
+/*
+  Sky Vision College - BSC CS-02
+  Student: Amara Kallon SVC-EBK-0080
+  Assignment: Lab 3 - Payroll System with Tax & Bonus
+  Lecturer: Mr Ganesh
+  Date: April 2026
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    float basic_pay, gross_pay, net_pay;
+    float total_allowance, total_deduction;
+    float medical, transport, housing, food;  // Allowances
+    float nra_tax, nassit;                    // Deductions
+    float new_salary;
+    
+    printf("=== Sky Vision Payroll Calculator ===\n");
+    printf("Enter Basic Pay: Le ");
+    scanf("%f", &basic_pay);
+    
+    // Calculate Allowances - Sierra Leone Standard
+    medical   = (basic_pay * 25) / 100;  // 25% Medical
+    transport = (basic_pay * 22) / 100;  // 22% Transport
+    housing   = (basic_pay * 20) / 100;  // 20% Housing  
+    food      = (basic_pay * 18) / 100;  // 18% Food
+    total_allowance = medical + transport + housing + food;
+    
+    // Gross Pay
+    gross_pay = basic_pay + total_allowance;
+    
+    // Deductions - NRA & NASSIT
+    nra_tax = (gross_pay * 21) / 100;  // 21% NRA Income Tax
+    nassit  = (gross_pay * 18) / 100;  // 18% NASSIT Pension
+    total_deduction = nra_tax + nassit;
+    
+    // Net Pay
+    net_pay = gross_pay - total_deduction;
+    
+    printf("\n--- Payslip ---");
+    printf("\nBasic Pay:       Le %.2f", basic_pay);
+    printf("\nAllowances:      Le %.2f", total_allowance);
+    printf("\nGross Pay:       Le %.2f", gross_pay);
+    printf("\nDeductions:      Le %.2f", total_deduction);
+    printf("\nNet Pay:         Le %.2f\n", net_pay);
+
+    // Performance Bonus Tiers
+    if (net_pay > 15000) {
+        printf("\nTier: Excellent - Bonus Le 3000");
+        new_salary = net_pay + 3000;
+    }
+    else if (net_pay > 12000) {
+        printf("\nTier: Good - Bonus Le 2000");
+        new_salary = net_pay + 2000;
+    }
+    else if (net_pay > 10000) {
+        printf("\nTier: Average - Bonus Le 1500");
+        new_salary = net_pay + 1500;
+    }
+    else if (net_pay > 8000) {
+        printf("\nTier: Fair - Bonus Le 1000");
+        new_salary = net_pay + 1000;
+    }
+    else {
+        printf("\nTier: Basic - Bonus Le 800");
+        new_salary = net_pay + 800;
+    }
+    
+    printf("\nNew Salary:      Le %.2f\n", new_salary);
+    printf("===================================\n");
+    
+    return 0;
+}
